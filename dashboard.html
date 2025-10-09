@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Video Analysis Dashboard | GuardSight AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+  <div class="dashboard-outer">
+
+    <!-- ===== Header Section ===== -->
+    <div class="header-card">
+      <div class="header-left">
+        <h1>🛡️ GuardSight AI</h1>
+        <p class="subtext">Advanced AI-powered surveillance analysis for real-time threat detection</p>
+
+        <label class="switch-label">
+          <input type="checkbox" id="pauseAlert">
+          <span class="switch-slider"></span>
+          Pause on Alert
+        </label>
+      </div>
+
+      <div class="header-right">
+        <button class="btn-outline" id="uploadBtn">📤 Upload Video</button>
+        <button class="btn-primary" id="demoBtn">▶️ Start Demo Analysis</button>
+        <input type="file" id="videoUpload" accept="video/*" style="display: none;">
+      </div>
+    </div>
+
+    <!-- ===== Main Row: Video + Sidebar ===== -->
+    <div class="main-row">
+      <!-- Video Card -->
+      <div class="card video-card">
+        <div class="video-container">
+          <video id="videoScreen" class="video-element">
+            <source src="" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="controls">
+          <div class="progress-container">
+            <input type="range" id="seekSlider" min="0" max="596" step="1" value="0" class="slider">
+            <div class="event-markers" id="eventMarkers"></div>
+          </div>
+
+          <div class="bottom-controls">
+            <div class="left-controls">
+              <button id="backBtn" class="icon-btn" title="Rewind 10s"><span>⏪</span></button>
+              <button id="playBtn" class="icon-btn" title="Play/Pause"><span>▶</span></button>
+              <button id="forwardBtn" class="icon-btn" title="Forward 10s"><span>⏩</span></button>
+              <span id="currentTime" class="time">0:00</span>
+            </div>
+
+            <div class="right-controls">
+              <button id="muteBtn" class="icon-btn" title="Mute/Unmute"><span>🔊</span></button>
+              <input type="range" id="volumeSlider" min="0" max="100" value="75" class="slider volume">
+              <span id="duration" class="time">9:56</span>
+              <button id="fullscreenBtn" class="icon-btn" title="Fullscreen"><span>⛶</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Sidebar -->
+      <div class="card sidebar-card">
+        <div class="sidebar-header">
+          <div class="header-row">
+            <h3>🚨 Detection Events</h3>
+            <select id="eventFilter">
+              <option value="all">All Events</option>
+              <option value="critical">Critical Only</option>
+              <option value="warning">Warnings Only</option>
+            </select>
+          </div>
+          <div class="event-count">
+            <span id="eventCount">0 events detected</span>
+          </div>
+        </div>
+
+        <div class="sidebar-content" id="sidebarContent">
+          <div class="no-events">
+            <p>🔍 No events detected yet</p>
+            <p class="subtext">AI system is actively monitoring for suspicious activity</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Stats Cards Section ===== -->
+    <div class="stats-cards">
+      <div class="stat-card">
+        <p class="stat-label">Total Events</p>
+        <p class="stat-value" id="totalEvents">0</p>
+      </div>
+      <div class="stat-card critical">
+        <p class="stat-label">Critical</p>
+        <p class="stat-value" id="criticalEvents">0</p>
+      </div>
+      <div class="stat-card warning">
+        <p class="stat-label">Warnings</p>
+        <p class="stat-value" id="warningEvents">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Avg Confidence</p>
+        <p class="stat-value" id="avgConfidence">0%</p>
+      </div>
+    </div>
+
+    <!-- ===== Event Modal ===== -->
+    <div class="modal" id="eventModal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <div class="modal-header">
+          <div id="modalIcon" class="modal-icon"></div>
+          <span id="modalType" class="modal-type"></span>
+        </div>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-subtitle">Detailed information about the detected event</p>
+
+        <div class="modal-body">
+          <div class="modal-row">
+            <div>
+              <p class="modal-label">Timestamp</p>
+              <p id="modalTimestamp"></p>
+            </div>
+            <div>
+              <p class="modal-label">Video Time</p>
+              <p id="modalTime"></p>
+            </div>
+          </div>
+
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="modalConfidence"></div>
+            <span id="modalConfidenceText"></span>
+          </div>
+
+          <div class="event-details">
+            <p id="modalDetails"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script src="header.js"></script>
+  <script src="stats.js"></script>
+</body>
+
+</html>
